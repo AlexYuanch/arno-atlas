@@ -4,6 +4,7 @@ import { resolveRoute } from './routes.js'
 import { collection, exhibitLink, findExhibit, findSpot, licenseLink, posterPath } from './data/collection.js'
 import { exportNotes, readNotes, writeNotes } from './services/notes.js'
 import Gallery from './components/Gallery.vue'
+import HomeHero from './components/HomeHero.vue'
 
 const Exhibit = defineAsyncComponent(() => import('./components/Exhibit.vue'))
 const route = ref(resolveRoute(location.hash))
@@ -80,21 +81,7 @@ onUnmounted(() => {
 
   <main id="main-content" ref="main" tabindex="-1">
     <template v-if="page === 'home'">
-      <section class="hero">
-        <div class="hero-inner wrap">
-          <div class="hero-copy">
-            <p class="overline"><span class="small-rule"></span> A field guide to Firenze</p>
-            <h1>Florence,<br><em>in detail.</em></h1>
-            <p class="lead">Explore Florence in 3D with <strong>camera gestures</strong>. Pinch and move one hand to rotate, move an open palm to pan, or spread two pinched hands apart to zoom in.</p>
-            <div class="actions"><a class="button gesture-action" href="#/exhibit/cathedral/dome">Try camera gestures <span aria-hidden="true">→</span></a><a class="text-link" href="#/collection">Browse all four exhibits</a></div>
-          </div>
-          <figure class="hero-figure">
-            <div class="figure-grid"></div>
-            <img class="hero-model" :src="posterPath('cathedral-cover')" fetchpriority="high" alt="Three-quarter view of Santa Maria del Fiore, with the cathedral nave leading back to its red dome">
-            <figcaption><span>Santa Maria del Fiore</span><span>Florence, Italy</span></figcaption>
-          </figure>
-        </div>
-      </section>
+      <HomeHero />
       <Gallery />
     </template>
     <Gallery v-else-if="page === 'collection'" standalone />
