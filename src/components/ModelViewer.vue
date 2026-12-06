@@ -14,6 +14,7 @@ const video = ref(null)
 const state = ref('loading')
 const cameraState = ref('off')
 const cameraMessage = ref('')
+const previewPlaying = ref(false)
 const pins = new Map()
 let renderer, scene, camera, controls, currentObject, observer, assetRequest, handRequest
 let mounted = false
@@ -73,6 +74,7 @@ function stopHands() {
   handRequest?.abort()
   cameraState.value = 'off'
   cameraMessage.value = ''
+  previewPlaying.value = false
 }
 async function toggleHands() {
   if (cameraState.value !== 'off') { stopHands(); return }
@@ -186,7 +188,14 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="viewer" :data-state="state" aria-label="3D object viewer">
+    <button type="button" class="button gesture-action" :disabled="state !== 'ready'"
+      :aria-pressed="cameraState !== 'off'" @click="toggleHands">
+      <span class="camera-icon" aria-hidden="true"></span>
+      {{ cameraState === 'off' ? 'Enable camera gestures' : 'Stop camera' }}
+    </button>
     <div ref="stage" class="stage" :class="'tone-' + exhibit.id">
+      <video ref="video" class="camera-preview" :class="{ playing: previewPlaying && cameraState !== 'off' }"
+        autoplay muted playsinline aria-hidden="true" @playing="previewPlaying = true" @emptied="previewPlaying = false"></video>
       <img v-if="state !== 'ready'" class="stage-poster" :src="posterPath(exhibit.id)" :alt="exhibit.title">
       <canvas ref="canvas" :class="{ live: state === 'ready' }" :tabindex="state === 'ready' ? 0 : -1"
         :aria-label="'Rotate ' + exhibit.title + ' with arrow keys. Use plus and minus to zoom.'" @keydown="handleKey"
@@ -198,12 +207,10 @@ onBeforeUnmount(() => {
       </template>
       <p v-if="state !== 'ready'" class="scene-status" role="status">{{ state === 'loading' ? 'Loading 3D model…' : 'Still preview · Use the detail list below.' }}
         <button v-if="state === 'preview'" @click="initialize">Retry 3D</button></p>
-      <video v-show="cameraState === 'active'" ref="video" class="camera-preview" autoplay muted playsinline aria-hidden="true"></video>
     </div>
-    <div class="viewer-tools"><span>Drag to rotate · Scroll or pinch to zoom</span>
-      <button :disabled="state !== 'ready'" @click="reset">Reset view</button>
-      <button :disabled="state !== 'ready'" :aria-pressed="cameraState !== 'off'" @click="toggleHands">{{ cameraState === 'off' ? 'Enable camera gestures' : 'Stop camera' }}</button>
+    <div class="viewer-tools">
+      <p role="status" class="inline-message">{{ cameraMessage || 'Drag to rotate · Scroll or pinch to zoom' }}</p>
+      <button class="reset-view" :disabled="state !== 'ready'" @click="reset">Reset view</button>
     </div>
-    <p v-if="cameraMessage" role="status" class="inline-message">{{ cameraMessage }}</p>
   </section>
 </template>

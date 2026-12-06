@@ -85,8 +85,8 @@ onUnmounted(() => {
           <div class="hero-copy">
             <p class="overline"><span class="small-rule"></span> A field guide to Firenze</p>
             <h1>Florence,<br><em>in detail.</em></h1>
-            <p class="lead">Walk around the cathedral, lean in to a carved face, and keep a field notebook of what you see.</p>
-            <div class="actions"><a class="button" href="#/exhibit/cathedral/dome">Explore the cathedral <span aria-hidden="true">→</span></a><a class="text-link" href="#/collection">Browse all four exhibits</a></div>
+            <p class="lead">Explore Florence in 3D with <strong>camera gestures</strong>. Pinch and move one hand to rotate, move an open palm to pan, or spread two pinched hands apart to zoom in.</p>
+            <div class="actions"><a class="button gesture-action" href="#/exhibit/cathedral/dome">Try camera gestures <span aria-hidden="true">→</span></a><a class="text-link" href="#/collection">Browse all four exhibits</a></div>
           </div>
           <figure class="hero-figure">
             <div class="figure-grid"></div>

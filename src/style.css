@@ -89,7 +89,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .exhibit-page h1 { margin: 10px 0 24px; font-size: clamp(40px, 5.5vw, 80px); letter-spacing: -.055em; line-height: 1; }
 .study-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: clamp(24px, 4vw, 60px); align-items: start; }
 .viewer { min-width: 0; }
-.stage { position: relative; aspect-ratio: 1.42; min-height: 300px; overflow: hidden; isolation: isolate; }
+.stage { position: relative; width: 100%; aspect-ratio: 1.42; min-height: 300px; overflow: hidden; isolation: isolate; }
 .stage-poster { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; }
 .stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; touch-action: none; }
 .stage canvas.live { opacity: 1; }
@@ -97,11 +97,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .pin { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; display: grid; place-items: center; text-decoration: none; color: white; background: var(--green); border: 2px solid white; border-radius: 50%; box-shadow: 0 2px 8px #172d2970; font: 650 12px var(--sans); }
 .pin[hidden] { display: none; }
 .pin.selected { background: #8b432d; z-index: 1; }
-.camera-preview { position: absolute; bottom: 10px; right: 10px; width: 95px; border: 1px solid white; transform: scaleX(-1); }
+.camera-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); opacity: 0; pointer-events: none; }
+.camera-preview.playing { opacity: 1; }
 .scene-status { position: absolute; background: #f8f6efe8; inset: auto auto 12px 12px; font-size: 13px; padding: 8px 10px; border-radius: 4px; }
-.scene-status button, .viewer-tools button { font-size: 12px; border: 1px solid #aeb6ac; border-radius: 2px; padding: 6px 8px; }
-.viewer-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-.viewer-tools > span { color: var(--muted); font-size: 12px; margin-right: auto; }
+.scene-status button, .reset-view { font-size: 13px; border: 1px solid #aeb6ac; border-radius: 3px; padding: 8px 12px; }
+.viewer-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.viewer-tools .inline-message { margin: 0; }
+.reset-view { flex: none; }
+.gesture-action { min-height: 54px; min-width: 240px; padding: 13px 22px; font-size: 17px; gap: 14px; }
+.viewer > .gesture-action { margin-bottom: 12px; }
+.gesture-action[aria-pressed=true] { background: #6f3c2b; border-color: #6f3c2b; }
+.camera-icon { position: relative; width: 18px; height: 13px; border: 2px solid currentColor; border-radius: 3px; margin-right: 3px; flex: none; }
+.camera-icon::after { content: ''; position: absolute; left: 100%; top: 0; width: 7px; height: 9px; background: currentColor; clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%); }
 .inline-message { font-size: 13px; color: var(--green); margin-top: 10px; line-height: 1.5; }
 .exhibit-intro, .detail p, .guide > p, .provenance p, .notepad label, .answer p { font-size: 15px; line-height: 1.6; color: var(--muted); }
 .exhibit-intro { margin-top: 8px; margin-bottom: 18px; }
@@ -160,6 +167,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
   .gallery-head { flex-direction: column; align-items: start; gap: 12px; }
   .filters button:first-child { padding-left: 0; }
   .study-bottom { gap: 30px; }
+  .viewer > .gesture-action { width: 100%; min-width: 0; padding-inline: 12px; }
   .stage { min-height: 250px; }
   .exhibit-nav { margin-bottom: 22px; }
   .exhibit-nav label { font-size: 12px; gap: 5px; }
