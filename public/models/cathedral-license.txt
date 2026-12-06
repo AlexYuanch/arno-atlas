@@ -1,0 +1,11 @@
+Model Information:
+* title:	Cattedrale Firenze.dae
+* source:	https://sketchfab.com/3d-models/cattedrale-firenzedae-de8adb7e071d4ebe8731673caf4f3c1e
+* author:	pdmttt (https://sketchfab.com/pdmttt)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Cattedrale Firenze.dae" (https://sketchfab.com/3d-models/cattedrale-firenzedae-de8adb7e071d4ebe8731673caf4f3c1e) by pdmttt (https://sketchfab.com/pdmttt) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Opera Del Duomo Firenze
+* source:	https://sketchfab.com/3d-models/opera-del-duomo-firenze-de462b18c26f4227b3e6e3b38e8d6140
+* author:	archeologya (https://sketchfab.com/archeologya)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Opera Del Duomo Firenze" (https://sketchfab.com/3d-models/opera-del-duomo-firenze-de462b18c26f4227b3e6e3b38e8d6140) by archeologya (https://sketchfab.com/archeologya) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

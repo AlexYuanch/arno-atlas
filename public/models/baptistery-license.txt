@@ -1,0 +1,11 @@
+Model Information:
+* title:	Battistero Firenze
+* source:	https://sketchfab.com/3d-models/battistero-firenze-94446b18d09743c4af2d5e4fccba5c90
+* author:	LABO (https://sketchfab.com/antoniocavotta)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Battistero Firenze" (https://sketchfab.com/3d-models/battistero-firenze-94446b18d09743c4af2d5e4fccba5c90) by LABO (https://sketchfab.com/antoniocavotta) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

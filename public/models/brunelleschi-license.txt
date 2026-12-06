@@ -1,0 +1,11 @@
+Model Information:
+* title:	Burial Mask of Filippo Brunelleschi
+* source:	https://sketchfab.com/3d-models/burial-mask-of-filippo-brunelleschi-73602eda7beb40f9a37c463cf0de8937
+* author:	Jonathan Young (https://sketchfab.com/sketchdoc)
+
+Model License:
+* license type:	CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+* requirements:	Author must be credited. No commercial use. Modified versions must have the same license.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Burial Mask of Filippo Brunelleschi" (https://sketchfab.com/3d-models/burial-mask-of-filippo-brunelleschi-73602eda7beb40f9a37c463cf0de8937) by Jonathan Young (https://sketchfab.com/sketchdoc) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
